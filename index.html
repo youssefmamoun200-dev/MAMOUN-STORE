@@ -9,14 +9,10 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
-
-  <!-- LANGUAGE SELECTION -->
-  
 
   <!-- ANNOUNCEMENT BAR -->
   <div class="announcement-bar">
@@ -46,14 +42,32 @@
       </nav>
 
       <div class="header-actions">
-        <div class="language-switcher" aria-label="اختيار اللغة">
-  <button type="button" class="language-option active" data-language="ar">
-    AR
-  </button>
-  <button type="button" class="language-option" data-language="fr">
-    FR
-  </button>
-</div>
+        <div class="lang-switcher" id="langSwitcher" aria-label="اختيار اللغة">
+          <button class="lang-btn" id="langBtn" type="button">
+            <img src="https://flagcdn.com/w40/ma.png" alt="AR" class="flag-icon" id="currentFlag">
+            <span id="currentLang">AR</span>
+            <span class="arrow">▾</span>
+          </button>
+
+          <ul class="lang-dropdown" id="langDropdown">
+            <li class="lang-option active" data-language="ar" data-lang="AR" data-flag="https://flagcdn.com/w40/ma.png">
+              <img src="https://flagcdn.com/w40/ma.png" alt="AR" class="flag-icon-rect">
+              <span>AR</span>
+              <span class="check-icon">✓</span>
+            </li>
+            <li class="lang-option" data-language="fr" data-lang="FR" data-flag="https://flagcdn.com/w40/fr.png">
+              <img src="https://flagcdn.com/w40/fr.png" alt="FR" class="flag-icon-rect">
+              <span>FR</span>
+              <span class="check-icon">✓</span>
+            </li>
+            <li class="lang-option" data-language="en" data-lang="EN" data-flag="https://flagcdn.com/w40/gb.png">
+              <img src="https://flagcdn.com/w40/gb.png" alt="EN" class="flag-icon-rect">
+              <span>EN</span>
+              <span class="check-icon">✓</span>
+            </li>
+          </ul>
+        </div>
+
         <button class="header-icon" id="searchButton" aria-label="Search">
           <i class="fa-solid fa-magnifying-glass"></i>
         </button>
@@ -85,66 +99,66 @@
   <!-- MOBILE NAVIGATION -->
   <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
 
-  <!-- HERO -->
-<main>
+  <!-- MAIN CONTENT -->
+  <main>
 
-  <section class="hero-section" id="home">
-    <div class="hero-background"></div>
+    <!-- HERO -->
+    <section class="hero-section" id="home">
+      <div class="hero-background"></div>
 
-    <div class="hero-content">
+      <div class="hero-content">
 
-      <span class="hero-tag">
-        MAMOUN STORE • SPORTS COLLECTION
-      </span>
+        <span class="hero-tag">
+          MAMOUN STORE • SPORTS COLLECTION
+        </span>
 
-      <h1>
-        WEAR THE GAME
-        <br>
-        <span>LIVE YOUR PASSION</span>
-      </h1>
+        <h1>
+          WEAR THE GAME
+          <br>
+          <span>LIVE YOUR PASSION</span>
+        </h1>
 
-      <p data-i18n="heroDescription">
-        اكتشف أحدث أقمصة كرة القدم وكرة السلة بأثمنة مناسبة وجودة مميزة.
-      </p>
+        <p data-i18n="heroDescription">
+          اكتشف أحدث أقمصة كرة القدم وكرة السلة بأثمنة مناسبة وجودة مميزة.
+        </p>
 
-      <div class="hero-buttons">
-        <a href="#products" class="primary-button">
-          <span data-i18n="discover">اكتشف المنتجات</span>
-          <i class="fa-solid fa-arrow-left"></i>
-        </a>
+        <div class="hero-buttons">
+          <a href="#products" class="primary-button">
+            <span data-i18n="discover">اكتشف المنتجات</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
 
-        <a href="#football" class="secondary-button" data-i18n="collections">
-          المجموعات
-        </a>
+          <a href="#football" class="secondary-button" data-i18n="collections">
+            المجموعات
+          </a>
+        </div>
+
+        <div class="hero-features">
+          <div>
+            <i class="fa-solid fa-shirt"></i>
+            <span data-i18n="quality">جودة مميزة</span>
+          </div>
+
+          <div>
+            <i class="fa-solid fa-truck-fast"></i>
+            <span data-i18n="delivery">توصيل لجميع المدن</span>
+          </div>
+
+          <div>
+            <i class="fa-solid fa-headset"></i>
+            <span data-i18n="support">خدمة الزبناء</span>
+          </div>
+        </div>
+
       </div>
 
-      <div class="hero-features">
-        <div>
-          <i class="fa-solid fa-shirt"></i>
-          <span data-i18n="quality">جودة مميزة</span>
-        </div>
-
-        <div>
-          <i class="fa-solid fa-truck-fast"></i>
-          <span data-i18n="delivery">توصيل لجميع المدن</span>
-        </div>
-
-        <div>
-          <i class="fa-solid fa-headset"></i>
-          <span data-i18n="support">خدمة الزبناء</span>
-        </div>
+      <div class="hero-decoration">
+        <span class="hero-number">01</span>
+        <span class="hero-line"></span>
+        <span>WEAR THE GAME</span>
       </div>
 
-    </div>
-
-    <div class="hero-decoration">
-      <span class="hero-number">01</span>
-      <span class="hero-line"></span>
-      <span>WEAR THE GAME</span>
-    </div>
-
-  </section>
-</main>
+    </section>
 
     <!-- CATEGORIES -->
     <section class="categories-section section-container">
@@ -194,8 +208,8 @@
           <span class="section-subtitle">FOOTBALL COLLECTION</span>
           <h2 data-i18n="footballCollection">أقمصة كرة القدم</h2>
         </div>
-        <a href="#products" class="view-all" data-i18n="viewAll">
-          عرض الكل <i class="fa-solid fa-arrow-left"></i>
+        <a href="#products" class="view-all">
+          <span data-i18n="viewAll">عرض الكل</span> <i class="fa-solid fa-arrow-left"></i>
         </a>
       </div>
 
@@ -221,8 +235,8 @@
           <span class="section-subtitle">NBA COLLECTION</span>
           <h2 data-i18n="basketballCollection">أقمصة كرة السلة</h2>
         </div>
-        <a href="#products" class="view-all" data-i18n="viewAll">
-          عرض الكل <i class="fa-solid fa-arrow-left"></i>
+        <a href="#products" class="view-all">
+          <span data-i18n="viewAll">عرض الكل</span> <i class="fa-solid fa-arrow-left"></i>
         </a>
       </div>
 
@@ -369,7 +383,7 @@
     </div>
 
     <div class="footer-bottom">
-      <p>© 2026 MAMOUN STORE. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
+      <p>©️ 2026 MAMOUN STORE. <span data-i18n="rights">جميع الحقوق محفوظة.</span></p>
       <span>DESIGNED FOR SPORTS LOVERS</span>
     </div>
   </footer>
@@ -395,8 +409,7 @@
 
     <div class="cart-footer">
       <div class="cart-total">
-        <span data-i18n="total">المجموع</span>
-        <strong id="cartTotal">0 DH</strong>
+        <strong id="cartTotal" hidden>0 DH</strong>
       </div>
       <button class="checkout-button" id="checkoutButton" data-i18n="checkout">
         إتمام الطلب
@@ -461,8 +474,7 @@
         </div>
 
         <div class="checkout-summary">
-          <span data-i18n="orderTotal">مجموع الطلب</span>
-          <strong id="checkoutTotal">0 DH</strong>
+          <strong id="checkoutTotal" hidden>0 DH</strong>
         </div>
 
         <button type="submit" class="checkout-submit" data-i18n="confirmOrder">

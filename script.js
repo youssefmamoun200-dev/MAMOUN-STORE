@@ -12,7 +12,9 @@ const STORE = {
   name: "MAMOUN STORE",
   whatsapp: "212632487639",
   currency: "DH",
-  defaultStock: 10
+  defaultStock: 10,
+  deliveryFee: 30,
+  freeDeliveryThreshold: 0 // 0 يعني التوصيل دائما 30 DH؛ دير مثلا 500 باش يولي مجاني فوق 500 DH
 };
 
 // ============================================
@@ -82,6 +84,10 @@ const translations = {
     yourCart: "سلة المشتريات",
     emptyCart: "السلة ديالك فارغة",
     total: "المجموع",
+    productsSubtotal: "مجموع المنتجات",
+    orderFee: "مصاريف التوصيل",
+    finalTotal: "المجموع النهائي",
+    freeDelivery: "مجاني",
     checkout: "إتمام الطلب",
     continueShopping: "متابعة التسوق",
     addToCart: "أضف إلى السلة",
@@ -192,6 +198,10 @@ const translations = {
     yourCart: "Mon panier",
     emptyCart: "Votre panier est vide",
     total: "Total",
+    productsSubtotal: "Sous-total produits",
+    orderFee: "Frais de livraison",
+    finalTotal: "Total final",
+    freeDelivery: "Gratuit",
     checkout: "Commander",
     continueShopping: "Continuer mes achats",
     addToCart: "Ajouter au panier",
@@ -238,7 +248,127 @@ const translations = {
     stockLimit: "Quantité demandée indisponible. Quantité restante :",
     stockChanged: "Le stock a changé. Vérifiez la quantité disponible.",
     stockUnavailable: "Certains produits ne sont plus disponibles en quantité suffisante."
+  },
+
+  en: {
+    chooseLanguage: "Choose your language",
+    announcement: "⚡ Welcome to MAMOUN STORE — Best prices and quality",
+    home: "Home",
+    football: "Football",
+    basketball: "Basketball",
+    shop: "Shop",
+    contact: "Contact",
+    searchPlaceholder: "Search for a jersey...",
+    heroTag: "Sportswear Store",
+    heroTitle: "Live Your Passion",
+    heroDescription: "Discover the latest football and basketball jerseys at great prices and high quality.",
+    discover: "Discover Products",
+    collections: "Collections",
+    quality: "Premium Quality",
+    delivery: "Delivery Across Morocco",
+    support: "Customer Support",
+    newCollection: "NEW COLLECTION",
+    categoriesSubtitle: "Explore Our World",
+    categoriesTitle: "Shop by Category",
+    categoryOne: "COLLECTION 01",
+    categoryTwo: "COLLECTION 02",
+    footballDescription: "Club and national team jerseys",
+    basketballDescription: "Top NBA team jerseys",
+    footballCollection: "Football Jerseys",
+    basketballCollection: "Basketball Jerseys",
+    viewAll: "View All",
+    all: "All",
+    clubs: "Clubs",
+    nationalTeams: "National Teams",
+    nba: "NBA",
+    allProducts: "All Products",
+    sortBy: "Sort by:",
+    recommended: "Recommended",
+    priceLow: "Price: Low to High",
+    priceHigh: "Price: High to Low",
+    noProducts: "No products found.",
+    promoTag: "MAMOUN STORE EXCLUSIVE",
+    promoTitle: "Your Style Starts Here",
+    promoDescription: "Pick your favorite jersey and order easily.",
+    shopNow: "Shop Now",
+    featureDelivery: "Delivery",
+    featureDeliveryText: "Delivery all over Morocco",
+    featureSecure: "Secure Order",
+    featureSecureText: "Your details are protected",
+    featureSupport: "Support",
+    featureSupportText: "We are here to help",
+    newsletterSubtitle: "Stay Updated",
+    newsletterTitle: "Follow MAMOUN STORE",
+    newsletterDescription: "Discover the latest products and offers.",
+    emailPlaceholder: "Email address",
+    subscribe: "Subscribe",
+    footerDescription: "Your destination for sports jerseys. Football and basketball in one place.",
+    quickLinks: "Quick Links",
+    help: "Help",
+    contactUs: "Contact Us",
+    orderProducts: "How to Order",
+    contactInfo: "Contact Info",
+    rights: "All rights reserved.",
+    yourCart: "Your Cart",
+    emptyCart: "Your cart is empty",
+    total: "Total",
+    productsSubtotal: "Products Subtotal",
+    orderFee: "Delivery Fee",
+    finalTotal: "Final Total",
+    freeDelivery: "Free",
+    checkout: "Checkout",
+    continueShopping: "Continue Shopping",
+    addToCart: "Add to Cart",
+    details: "Details",
+    chooseSize: "Choose Size",
+    selectSize: "Select your size",
+    added: "Product added to cart",
+    removed: "Product removed from cart",
+    orderStep: "Final Step",
+    completeOrder: "Order Details",
+    completeOrderText: "Enter your details to prepare your order.",
+    fullName: "Full Name",
+    phoneNumber: "Phone Number",
+    city: "City",
+    address: "Address",
+    paymentMethod: "Payment Method",
+    cashOnDelivery: "Cash on Delivery",
+    orderTotal: "Order Total",
+    confirmOrder: "Confirm via WhatsApp",
+    orderMessage: "Hello, I would like to confirm this order:",
+    customerDetails: "Customer Details:",
+    orderSuccess: "Redirecting to WhatsApp to confirm your order.",
+    fillFields: "Please fill in all fields.",
+    selectSizeError: "Please select a size first.",
+    cartEmptyError: "Your cart is empty.",
+    addedQuantity: "Quantity",
+    size: "Size",
+    product: "Product",
+    subtotal: "Subtotal",
+    categoryClub: "Clubs",
+    categoryNational: "National Teams",
+    categoryNBA: "Basketball",
+    currency: "DH",
+    searchNoResult: "No product found with that name.",
+    newsletterThanks: "Thank you for your interest in our store!",
+    new: "New",
+    bestseller: "Best-seller",
+    sale: "Sale",
+    choose: "Choose",
+    orderReference: "New order from MAMOUN STORE",
+    stockAvailable: "In stock",
+    stockLeft: "Items left",
+    outOfStock: "Out of stock",
+    stockLimit: "Requested quantity unavailable. Remaining stock:",
+    stockChanged: "Stock has changed. Check available quantity.",
+    stockUnavailable: "Some items are no longer available in the requested quantity."
   }
+};
+
+const LANG_META = {
+  ar: { label: "AR", flag: "https://flagcdn.com/w40/ma.png" },
+  fr: { label: "FR", flag: "https://flagcdn.com/w40/fr.png" },
+  en: { label: "EN", flag: "https://flagcdn.com/w40/gb.png" }
 };
 
 // ============================================
@@ -255,7 +385,7 @@ const products = [
     price: 220,
     oldPrice: 250,
     badge: "bestseller",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700",
+    image: "images/real.jpeg",
     descriptionAr: "قميص ريال مدريد الأساسي بتصميم أنيق.",
     descriptionFr: "Maillot domicile du Real Madrid avec un design élégant."
   },
@@ -268,7 +398,7 @@ const products = [
     price: 220,
     oldPrice: 250,
     badge: "new",
-    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700",
+    image: "./images/barcalona.jpeg",
     descriptionAr: "قميص برشلونة بألوان الفريق.",
     descriptionFr: "Maillot du FC Barcelone aux couleurs du club."
   },
@@ -281,7 +411,7 @@ const products = [
     price: 210,
     oldPrice: 240,
     badge: "",
-    image: "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=700",
+    image: "images/city.jpeg",
     descriptionAr: "قميص مانشستر سيتي.",
     descriptionFr: "Maillot de Manchester City."
   },
@@ -294,7 +424,7 @@ const products = [
     price: 210,
     oldPrice: 240,
     badge: "",
-    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700",
+    image: "images/united.jpeg",
     descriptionAr: "قميص مانشستر يونايتد.",
     descriptionFr: "Maillot de Manchester United."
   },
@@ -307,7 +437,7 @@ const products = [
     price: 220,
     oldPrice: 250,
     badge: "new",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700",
+    image: "images/paris.jpeg",
     descriptionAr: "قميص باريس سان جيرمان.",
     descriptionFr: "Maillot du Paris Saint-Germain."
   },
@@ -320,7 +450,7 @@ const products = [
     price: 200,
     oldPrice: 230,
     badge: "bestseller",
-    image: "https://images.unsplash.com/photo-1518091043644-c1d4457512c6?w=700",
+    image: "images/maroc.jpeg",
     descriptionAr: "قميص المنتخب الوطني المغربي.",
     descriptionFr: "Maillot de l'équipe nationale du Maroc."
   },
@@ -333,7 +463,7 @@ const products = [
     price: 200,
     oldPrice: 230,
     badge: "",
-    image: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=700",
+    image: "images/brazil.jpeg",
     descriptionAr: "قميص المنتخب البرازيلي.",
     descriptionFr: "Maillot de l'équipe nationale du Brésil."
   },
@@ -346,7 +476,7 @@ const products = [
     price: 200,
     oldPrice: 230,
     badge: "",
-    image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=700",
+    image: "./images/argentine.jpeg",
     descriptionAr: "قميص المنتخب الأرجنتيني.",
     descriptionFr: "Maillot de l'équipe nationale d'Argentine."
   },
@@ -359,7 +489,7 @@ const products = [
     price: 230,
     oldPrice: 250,
     badge: "bestseller",
-    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
+    image: "images/lakers.jpeg",
     descriptionAr: "قميص فريق لوس أنجلوس ليكرز.",
     descriptionFr: "Maillot de l'équipe Los Angeles Lakers."
   },
@@ -372,7 +502,7 @@ const products = [
     price: 230,
     oldPrice: 250,
     badge: "",
-    image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
+    image: "images/bulls.jpeg",
     descriptionAr: "قميص فريق شيكاغو بولز.",
     descriptionFr: "Maillot de l'équipe Chicago Bulls."
   },
@@ -385,7 +515,7 @@ const products = [
     price: 230,
     oldPrice: 250,
     badge: "new",
-    image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
+    image: "images/golden.jpeg",
     descriptionAr: "قميص فريق غولدن ستايت ووريورز.",
     descriptionFr: "Maillot des Golden State Warriors."
   },
@@ -398,7 +528,7 @@ const products = [
     price: 230,
     oldPrice: 250,
     badge: "",
-    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
+    image: "images/boston.jpeg",
     descriptionAr: "قميص فريق بوسطن سيلتيكس.",
     descriptionFr: "Maillot de l'équipe Boston Celtics."
   }
@@ -414,7 +544,6 @@ let currentFilter = "all";
 let searchTerm = "";
 let currentSort = "default";
 let currentProductId = null;
-let currentProductSize = "L";
 
 // ============================================
 // STOCK SYSTEM
@@ -652,7 +781,7 @@ function saveCart() {
 }
 
 function formatPrice(price) {
-  return `${Number(price).toFixed(0)} DH`;
+  return `${Number(price).toFixed(0)} ${STORE.currency}`;
 }
 
 function escapeHTML(value) {
@@ -690,6 +819,99 @@ function getStockHTML(productId) {
     <p class="stock-status stock-available">
       ${translate("stockAvailable")}: ${quantity}
     </p>
+  `;
+}
+
+// ============================================
+// ORDER TOTAL & BREAKDOWN HELPERS
+// ============================================
+
+function getCartSubtotal() {
+  return cart.reduce((total, item) => {
+    const product = products.find(p => p.id === item.id);
+
+    return total + (
+      product ? product.price * item.quantity : 0
+    );
+  }, 0);
+}
+
+function getDeliveryFee() {
+  const subtotal = getCartSubtotal();
+  if (subtotal <= 0) return 0;
+
+  if (
+    STORE.freeDeliveryThreshold > 0 &&
+    subtotal >= STORE.freeDeliveryThreshold
+  ) {
+    return 0;
+  }
+
+  return Number(STORE.deliveryFee || 0);
+}
+
+function getOrderTotal() {
+  return getCartSubtotal() + getDeliveryFee();
+}
+
+function updateOrderBreakdown(targetSelector) {
+  const target = $(targetSelector);
+  const subtotal = getCartSubtotal();
+  const fee = getDeliveryFee();
+  const total = subtotal + fee;
+
+  if (target) {
+    target.textContent = formatPrice(total);
+  }
+
+  const isCart = targetSelector === "#cartTotal";
+  const breakdownId = isCart
+    ? "mamounCartBreakdown"
+    : "mamounCheckoutBreakdown";
+
+  const parentContainer = isCart
+    ? $(".cart-footer")
+    : $("#checkoutForm");
+
+  if (!parentContainer) return;
+
+  let breakdown = document.getElementById(breakdownId);
+
+  if (!breakdown) {
+    breakdown = document.createElement("div");
+    breakdown.id = breakdownId;
+    breakdown.className = "mamoun-order-breakdown";
+
+    const anchor = isCart
+      ? $("#checkoutButton")
+      : $(".checkout-submit");
+
+    if (anchor) {
+      parentContainer.insertBefore(breakdown, anchor);
+    } else {
+      parentContainer.appendChild(breakdown);
+    }
+  }
+
+  const feeText = subtotal === 0
+    ? formatPrice(0)
+    : fee === 0
+      ? translate("freeDelivery")
+      : formatPrice(fee);
+
+  breakdown.innerHTML = `
+    <div class="mamoun-subtotal-row">
+      <span>${escapeHTML(translate("productsSubtotal"))}</span>
+      <strong>${formatPrice(subtotal)}</strong>
+    </div>
+    <div class="mamoun-fee-row">
+      <span>${escapeHTML(translate("orderFee"))}</span>
+      <strong>${escapeHTML(feeText)}</strong>
+    </div>
+    <div class="mamoun-total-row">
+      <span>${escapeHTML(translate("finalTotal"))}</span>
+      <strong>${formatPrice(total)}</strong>
+    </div>
   `;
 }
 
@@ -772,6 +994,25 @@ function createCategoryFilters() {
 // LANGUAGE SYSTEM
 // ============================================
 
+function updateLangSwitcherUI(language) {
+  const meta = LANG_META[language] || LANG_META.ar;
+  const currentFlag = $("#currentFlag");
+  const currentLang = $("#currentLang");
+
+  if (currentFlag) {
+    currentFlag.src = meta.flag;
+    currentFlag.alt = meta.label;
+  }
+
+  if (currentLang) {
+    currentLang.textContent = meta.label;
+  }
+
+  $$(".lang-option").forEach(option => {
+    option.classList.toggle("active", option.dataset.language === language);
+  });
+}
+
 function setLanguage(language) {
   if (!translations[language]) return;
 
@@ -781,6 +1022,7 @@ function setLanguage(language) {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
   document.body.classList.toggle("lang-fr", language === "fr");
+  document.body.classList.toggle("lang-en", language === "en");
 
   $$("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
@@ -798,12 +1040,7 @@ function setLanguage(language) {
     }
   });
 
-  $$(".language-option").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.language === language
-    );
-  });
+  updateLangSwitcherUI(language);
 
   renderAllProducts();
   renderCart();
@@ -822,11 +1059,29 @@ function initializeLanguage() {
   setLanguage(savedLanguage);
 }
 
-$$(".language-option").forEach(button => {
-  button.addEventListener("click", () => {
-    setLanguage(button.dataset.language);
+const langSwitcher = $("#langSwitcher");
+const langBtn = $("#langBtn");
+
+if (langBtn && langSwitcher) {
+  langBtn.addEventListener("click", event => {
+    event.stopPropagation();
+    langSwitcher.classList.toggle("open");
   });
-});
+
+  $$(".lang-option").forEach(option => {
+    option.addEventListener("click", () => {
+      const selectedLang = option.dataset.language;
+      setLanguage(selectedLang);
+      langSwitcher.classList.remove("open");
+    });
+  });
+
+  document.addEventListener("click", event => {
+    if (!langSwitcher.contains(event.target)) {
+      langSwitcher.classList.remove("open");
+    }
+  });
+}
 
 // ============================================
 // PRODUCT BADGES
@@ -1022,7 +1277,6 @@ function renderProductsGrid() {
 }
 
 function renderAllProducts() {
-  // إخفاء الأقسام القديمة لمنع تكرار المنتجات
   const footballSection = $("#football");
   const basketballSection = $("#basketball");
 
@@ -1042,7 +1296,6 @@ function renderAllProducts() {
 // OLD FILTER BUTTONS
 // ============================================
 
-// إخفاء التصنيفات القديمة لأنها تعوضت بالتصنيفات الأربعة الجديدة
 function hideOldFilters() {
   const oldFilters = document.querySelector(".collection-chips");
 
@@ -1306,13 +1559,7 @@ function changeQuantity(productId, size, change) {
 }
 
 function getCartTotal() {
-  return cart.reduce((total, item) => {
-    const product = products.find(p => p.id === item.id);
-
-    return total + (
-      product ? product.price * item.quantity : 0
-    );
-  }, 0);
+  return getOrderTotal();
 }
 
 function getCartQuantity() {
@@ -1339,8 +1586,8 @@ function renderCart() {
       </div>
     `;
 
-    $("#cartTotal").textContent = formatPrice(0);
-    $("#checkoutTotal").textContent = formatPrice(0);
+    updateOrderBreakdown("#cartTotal");
+    updateOrderBreakdown("#checkoutTotal");
 
     return;
   }
@@ -1407,8 +1654,8 @@ function renderCart() {
     `;
   }).join("");
 
-  $("#cartTotal").textContent = formatPrice(getCartTotal());
-  $("#checkoutTotal").textContent = formatPrice(getCartTotal());
+  updateOrderBreakdown("#cartTotal");
+  updateOrderBreakdown("#checkoutTotal");
 }
 
 // ============================================
@@ -1473,7 +1720,7 @@ $("#checkoutButton").addEventListener("click", () => {
 
   closeCart();
 
-  $("#checkoutTotal").textContent = formatPrice(getCartTotal());
+  updateOrderBreakdown("#checkoutTotal");
 
   $("#checkoutModal").classList.add("active");
   document.body.classList.add("no-scroll");
@@ -1490,6 +1737,9 @@ $("#closeCheckout").addEventListener("click", () => {
 
 function sendWhatsAppOrder(customer) {
   const lines = [];
+  const subtotal = getCartSubtotal();
+  const fee = getDeliveryFee();
+  const total = subtotal + fee;
 
   lines.push(translate("orderReference"));
   lines.push("--------------------------------");
@@ -1509,7 +1759,9 @@ function sendWhatsAppOrder(customer) {
   });
 
   lines.push("--------------------------------");
-  lines.push(`${translate("total")}: ${formatPrice(getCartTotal())}`);
+  lines.push(`${translate("productsSubtotal")}: ${formatPrice(subtotal)}`);
+  lines.push(`${translate("orderFee")}: ${fee === 0 ? translate("freeDelivery") : formatPrice(fee)}`);
+  lines.push(`${translate("finalTotal")}: ${formatPrice(total)}`);
   lines.push("");
   lines.push(translate("customerDetails"));
   lines.push(`${translate("fullName")}: ${customer.name}`);
@@ -1557,10 +1809,8 @@ $("#checkoutForm").addEventListener("submit", event => {
     return;
   }
 
-  // فتح واتساب وإرسال تفاصيل الطلب
   sendWhatsAppOrder(customer);
 
-  // خصم الكمية من المخزون
   const stockDeducted = deductCartStock();
 
   if (!stockDeducted) {
